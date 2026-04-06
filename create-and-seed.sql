@@ -32,15 +32,101 @@
 -- ============================================================
 -- Step 1: Create the database
 -- ============================================================
+\c postgres;
 
+DROP DATABASE IF EXISTS movie_collection_db;
 
+CREATE DATABASE movie_collection_db;
 
+\c movie_collection_db;
 -- ============================================================
 -- Step 2: Create the table
 -- ============================================================
+DROP TABLE IF EXISTS movies;
 
-
-
+CREATE TABLE movies (
+    id SERIAL PRIMARY KEY, -- auto-generated unique id
+    title TEXT NOT NULL UNIQUE, -- UNIQUE + NOT NULL
+    director TEXT NOT NULL, -- NOT NULL
+    genre TEXT,
+    release_year INT,
+    runtime_minutes INT,
+    rating DECIMAL(2, 1) DEFAULT 0.0 -- DEFAULT value
+);
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+
+INSERT INTO
+    movies (
+        title,
+        director,
+        genre,
+        release_year,
+        runtime_minutes,
+        rating
+    )
+VALUES (
+        'Inception',
+        'Christopher Nolan',
+        'Sci-Fi',
+        2010,
+        148,
+        8.8
+    ),
+    (
+        'The Dark Knight',
+        'Christopher Nolan',
+        'Action',
+        2008,
+        152,
+        9.0
+    ),
+    (
+        'Interstellar',
+        'Christopher Nolan',
+        'Sci-Fi',
+        2014,
+        169,
+        8.7
+    ),
+    (
+        'Parasite',
+        'Bong Joon-ho',
+        'Thriller',
+        2019,
+        132,
+        8.6
+    ),
+    (
+        'The Matrix',
+        'The Wachowskis',
+        'Sci-Fi',
+        1999,
+        136,
+        8.7
+    ),
+    (
+        'Forrest Gump',
+        'Robert Zemeckis',
+        'Drama',
+        1994,
+        142,
+        8.8
+    ),
+    (
+        'The Godfather',
+        'Francis Ford Coppola',
+        'Crime',
+        1972,
+        175,
+        9.2
+    ),
+    (
+        'Titanic',
+        'James Cameron',
+        'Romance',
+        1997,
+        195,
+        7.9
+    );
